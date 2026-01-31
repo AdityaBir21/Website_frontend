@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+  
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <link rel="icon" type="image/png" href="images/Indian_Institute_of_Technology_Delhi_Logo.svg">
+  
+  <!-- Preconnect to external domains -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="sections/navbar.html" as="fetch" crossorigin>
+  <link rel="preload" as="image" href="images/rp-hero.jpg">
+  <!-- <link rel="preload" href="images/rp_bg.webp" as="image"> -->
+  
+  <!-- Preload critical scripts -->
+  <link rel="modulepreload" href="script/include.js">
+  <link rel="modulepreload" href="script/navbar.js">
+  <link rel="modulepreload" href="script/publicationAll.js">
+
+  <title>Research Publication</title>
+  
+  <!-- Inline critical CSS for instant render -->
+  <style>
+    body {
+      font-family: 'Source Sans Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      overflow-x: hidden;
+    }
+    /* Critical styles for above-the-fold content */
+    .hero-skeleton {
+      height: 50vh;
+      background: linear-gradient(135deg, #05244F 0%, #0a3d7a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-skeleton h1 {
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      text-align: center;
+      padding: 0 1rem;
+    }
+    @media (min-width: 768px) {
+      .hero-skeleton h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+
+   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load fonts with font-display swap for faster render -->
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+
+<!-- nav Bar  -->
+<div data-include="navbar" class="min-h-[72px] md:min-h-[80px] lg:min-h-[92px]"></div>
+
+<!-- HERO with optimized image loading -->
+<div class="relative h-[50vh] bg-cover bg-center flex items-center justify-center hero-skeleton">
+   <img
+    src="./images/rp-hero.jpg"
+    alt="Research Publications"
+    class="absolute inset-0 w-full h-full object-cover"
+    loading="eager"
+    fetchpriority="high"
+  />
+
+  <div class="absolute inset-0 bg-black/50 pointer-events-none"></div>
+
+  <h1 class="relative z-10 text-white text-2xl md:text-4xl font-bold">
+    RESEARCH PUBLICATIONS
+  </h1>
+</div>
+ 
+<!-- BACKGROUND IMAGE SECTION -->
+<div
+  class="relative bg-fixed bg-cover bg-center"
+  style="background-image: url('./images/rp_bg.webp');">
+
+  <!-- soft white overlay -->
+  <div class="absolute inset-0 bg-white/20"></div>
+  
+  <div class="relative z-10 max-w-7xl mx-auto px-4 lg:px-20 py-14">
+
+    <!-- SECTION TITLE -->
+    <div class="inline-block">
+      <h2 class="text-3xl md:text-4xl font-bold text-[#05244F] mb-3">
+        Our Research Works
+      </h2>
+      <div class="w-30 h-[3px] bg-blue-500 mb-10 rounded-full"></div>
+    </div>
+
+    <!-- FILTER BOX -->
+    <div class="bg-white rounded-3xl
+                shadow-[0_25px_70px_rgba(5,36,79,0.12)]
+                p-6 md:p-10 mb-16 border-2 border-[#05244F]">
+
+      <h3 class="text-xl font-semibold text-[#05244F] mb-8">
+        Filter Publications
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- YEAR DROPDOWN -->
+        <div class="relative" id="yearDropdown">
+          <label class="block text-sm text-gray-600 mb-2">
+            Publication Year
+          </label>
+
+          <!-- BUTTON -->
+          <button
+            id="yearBtn"
+            class="w-full h-10 border border-gray-300 rounded-lg px-4 text-left text-sm
+                   flex justify-between items-center bg-white
+                   hover:border-blue-400 transition">
+            <span id="yearSelected">All Years</span>
+            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor"
+                 viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- DROPDOWN LIST -->
+          <ul
+            id="yearList"
+            class="absolute z-50 mt-2 w-full bg-white border border-gray-200
+                   rounded-lg shadow-lg max-h-48 overflow-y-auto hidden">
+          </ul>
+        </div>
+
+        <!-- LETTER DROPDOWN -->
+        <div class="relative" id="letterDropdown">
+          <label class="block text-sm text-gray-600 mb-2">
+            Title Starts With
+          </label>
+
+          <!-- BUTTON -->
+          <button
+            id="letterBtn"
+            class="w-full h-10 border border-gray-300 rounded-lg px-4 text-left text-sm
+                   flex justify-between items-center bg-white
+                   hover:border-blue-400 transition">
+            <span id="letterSelected">All Letters</span>
+            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor"
+                 viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- DROPDOWN LIST -->
+          <ul
+            id="letterList"
+            class="absolute z-50 mt-2 w-full bg-white border border-gray-200
+                   rounded-lg shadow-lg max-h-48 overflow-y-auto hidden">
+          </ul>
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-600 mb-2">Search Publications
+            <input id="searchFilter" type="text"
+              placeholder="Search by title, author, or venue..."
+              class="w-full border border-gray-200 rounded-xl px-5 py-3
+                     focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition" />
+          </label>
+        </div>
+
+      </div>
+
+      <div class="flex gap-4 mt-8">
+        <button id="applyFilterBtn"
+          class="bg-[#05244F] text-white px-7 py-3 rounded-xl
+                 hover:bg-[#041C3A] transition font-medium">
+          Apply Filters
+        </button>
+
+        <button id="resetFilterBtn"
+          class="bg-gray-100 px-7 py-3 rounded-xl
+                 hover:bg-gray-200 transition font-medium">
+          Reset All
+        </button>
+      </div>
+    
+    </div>
+
+    <!-- PUBLICATIONS with loading skeleton -->
+    <ul id="publications-list" class="space-y-6">
+      <!-- Loading skeleton (removed by JS when content loads) -->
+      <li class="publication-skeleton bg-white/50 rounded-2xl p-6 animate-pulse">
+        <div class="h-6 bg-gray-300 rounded w-3/4 mb-4"></div>
+        <div class="h-4 bg-gray-200 rounded w-full mb-2"></div>
+        <div class="h-4 bg-gray-200 rounded w-5/6"></div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact"></footer>
+
+<!-- Scripts loaded with defer for non-blocking -->
+<script src="script/include.js" defer></script>
+<script src="script/navbar.js" defer></script>
+<script src="script/footer.js" defer></script>
+<script src="script/publicationAll.js" defer></script>
+
+<!-- Inline script for instant interactivity -->
+<script>
+  // Remove loading skeleton when publications load
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new MutationObserver(() => {
+      const list = document.getElementById('publications-list');
+      const skeletons = list.querySelectorAll('.publication-skeleton');
+      if (list.children.length > skeletons.length) {
+        skeletons.forEach(s => s.remove());
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.getElementById('publications-list'), { childList: true });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<title>dcecm.iitd.ac.in | IIT Delhi</title>
+<link rel="icon" type="image/png" href="images/Indian_Institute_of_Technology_Delhi_Logo.svg">
+  <!-- PRELOAD HERO IMAGE -->
+  <link rel="preload" as="image" href="images/Slides/1.webp" type="image/webp" fetchpriority="high">
+
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   
+   <style> 
+        body {
+            font-family: 'Source Sans Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        
+        }
+        html, body {
+  overflow-x: hidden;
+        }
+     #heroImage {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+      
+           
+    </style>
+</head>
+<body>
+
+  <div id="page-content"
+     class="opacity-0 transition-opacity duration-700">
+
+<!-- nav_bar section  -->
+<div data-include="navbar"></div>
+
+<!-- hero-section  -->
+<div data-include="hero"></div>
+
+<!-- about-us section  -->
+<div data-include="aboutUs"></div>
+
+<!-- research section  -->
+ <div data-include="research"></div>
+
+<!-- research-highlights section  -->
+ <div data-include="highlights"></div>
+
+
+<!-- publication section  -->
+<div class=" scroll-mt-20 px-4 py-10 lg:py-5 lg:px-24" id="publications">
+
+   <div class="inline-block">
+  <h1 class="text-2xl sm:text-3xl md:text-4xl
+             font-bold text-[#05244F] mt-4 mb-10">
+    PUBLICATIONS
+    <div class="mt-2 w-30 h-[2px] bg-gray-300"></div>
+  </h1></div>
+   
+  <div class="max-w-[2000px] mx-auto overflow-visible flex justify-center">
+  <div class="relative max-w-6xl mx-auto">
+
+  <!-- <div class="hidden lg:block absolute left-1/2 top-0 h-[90%] w-[3px] bg-gray-400 "></div> -->
+
+  <div id="publicationsContainer"></div>
+  </div>
+  </div>
+
+    <div class="text-center mt-4">
+      <a
+        href="research_publications.html"
+        class="text-blue-600 font-medium hover:underline">
+        View All Publications
+      </a>
+    </div>
+  </div>
+
+
+<section id="leadership" class="scroll-mt-20">
+
+  <!-- JS puts heading here -->
+  <div class="leadership-heading px-4 lg:px-24 pt-12 pb-10 bg-white"></div>
+
+  <!-- Image background starts here -->
+  <div
+    class="leadership-content px-4 lg:px-24 py-14
+           bg-cover bg-center bg-no-repeat"
+    style="
+      background-image:
+        linear-gradient(
+          rgba(255,255,255,0.75),
+          rgba(255,255,255,0.75)
+        ),
+        url('./images/bg.jpg');
+    ">
+  </div>
+</section>
+
+<section id="advisors" class="scroll-mt-20">
+
+  <!-- JS puts heading here -->
+  <div class="advisors-heading px-4 lg:px-24 pt-12 pb-10 bg-white"></div>
+
+  <!-- Image background starts here -->
+  <div
+    class="advisors-content px-4 lg:px-24 py-14
+           bg-cover bg-center bg-no-repeat"
+    style="
+      background-image:
+        linear-gradient(
+          rgba(255,255,255,0.75),
+          rgba(255,255,255,0.75)
+        ),
+        url('./images/bg.jpg');
+    ">
+  </div>
+</section>
+
+
+
+<!-- opportunities section  -->
+<div data-include="opportunities"></div>
+
+
+<!-- FOOTER -->
+  <footer class="footer" id="contact"></footer>
+
+  </div>
+
+
+
+
+
+<script src="script/include.js" defer></script>
+
+
+<script src="script/navbar.js" defer></script>
+<script src="script/heroData.js" defer></script>
+<script src="script/highlights.js"defer></script>
+<script src="script/publications.js"defer></script>
+<script src="script/leaders.js"defer></script>
+<script src="script/advisors_members.js"defer></script>
+<script src="script/footer.js" defer></script>
+
+
+
+<script>
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  window.scrollTo(0, 0);
+</script>
+
+</body>
+</html>
